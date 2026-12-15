@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — a spot the difference game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #171226; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center;
+         font-family: Georgia, 'Times New Roman', serif; }
+  #stage { position: relative; }
+  canvas { display: block; border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.65),
+           0 0 0 1px rgba(255,214,150,.18); background: #241a3d; cursor: crosshair; }
+  #fallback { color: #f3e2bb; max-width: 640px; padding: 24px; line-height: 1.55; display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" tabindex="0"
+          aria-label="Twin Lanterns, a spot the difference game. Click a difference in either picture, or move the ring with the arrow keys and press Enter."></canvas>
+  <div id="fallback">
+    <h1>Twin Lanterns</h1>
+    <p>A spot the difference game across eight lantern-lit scenes. This game needs
+       JavaScript and a canvas; please open it in a current desktop browser.</p>
+  </div>
+</div>
+<script>
+  // Fit the 1280x720 stage to the window while keeping its shape; the game itself
+  // always draws in stage coordinates and maps clicks back through this scale.
+  (function () {
+    var canvas = document.getElementById('game');
+    function fit() {
+      var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720, 1.6);
+      canvas.style.width = Math.floor(1280 * scale) + 'px';
+      canvas.style.height = Math.floor(720 * scale) + 'px';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+    if (!canvas.getContext) document.getElementById('fallback').style.display = 'block';
+  })();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
